@@ -6,7 +6,7 @@
 // Written from the providers' price pages as of HINTS_AS_OF; check there.
 
 /** When the hints were checked against the price pages (YYYY-MM). */
-export const HINTS_AS_OF = '2026-10';
+export const HINTS_AS_OF = '2026-12';
 
 /**
  * @typedef {object} Hint

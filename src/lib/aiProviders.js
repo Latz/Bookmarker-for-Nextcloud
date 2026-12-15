@@ -39,7 +39,7 @@ export const AI_PROVIDERS = [
     label: 'Gemini',
     protocol: 'openai',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    defaultModel: 'gemini-2.5-flash',
+    defaultModel: 'gemini-3.5-flash-lite',
     needsKey: true,
   },
   {
@@ -55,7 +55,7 @@ export const AI_PROVIDERS = [
     label: 'Groq',
     protocol: 'openai',
     baseUrl: 'https://api.groq.com/openai/v1',
-    defaultModel: 'llama-3.3-70b-versatile',
+    defaultModel: 'openai/gpt-oss-20b',
     needsKey: true,
   },
   {

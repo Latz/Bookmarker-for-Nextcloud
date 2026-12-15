@@ -116,7 +116,7 @@ function syncTier(select) {
  * Sets the models offered by a model field: the options of a dropdown (the
  * current value always stays selectable) or the suggestions of a text input.
  * @param {HTMLElement} field - The `input_<id>Model` element.
- * @param {Array<{id: string, label: string}>} models
+ * @param {Array<{id: string, label: string, unlisted?: boolean}>} models
  * @param {string} [current] - Model that stays selected; default: the field's.
  */
 export function setModelOptions(field, models, current = field.value) {
@@ -132,7 +132,7 @@ export function setModelOptions(field, models, current = field.value) {
       models.length > 0
         ? `${current} (${chrome.i18n.getMessage('aiModelNotListed')})`
         : current;
-    entries.unshift({ id: current, label });
+    entries.unshift({ id: current, label, unlisted: models.length > 0 });
   }
   // field ids are input_<provider>Model; the cheap models of a dropdown are
   // coloured (data-tier: 1 green, 2 yellow; see aiTiers.js)
@@ -144,6 +144,7 @@ export function setModelOptions(field, models, current = field.value) {
     option.textContent = model.label;
     const tier = isSelect ? modelTier(providerId, model.id) : 0;
     if (tier) option.dataset.tier = String(tier);
+    if (model.unlisted) option.dataset.unlisted = 'true';
     return option;
   });
   if (isSelect) {

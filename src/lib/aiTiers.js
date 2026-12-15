@@ -23,6 +23,7 @@ export const FAMILIES = {
     { name: 'Haiku', tier: 1, pattern: /haiku/i },
     { name: 'Sonnet', tier: 2, pattern: /sonnet/i },
     { name: 'Opus', tier: 0, pattern: /opus/i },
+    { name: 'Fable, Mythos', tier: 0, pattern: /fable|mythos/i },
   ],
   openai: [
     { name: 'Luna, nano', tier: 1, pattern: /luna|nano/i },
@@ -32,7 +33,7 @@ export const FAMILIES = {
   gemini: [
     { name: 'Flash-Lite', tier: 1, pattern: /flash-lite/i },
     { name: 'Flash', tier: 2, pattern: /flash/i },
-    { name: 'Pro', tier: 0, pattern: /pro/i },
+    { name: 'Gemini 4, Pro', tier: 0, pattern: /gemini-4|pro/i },
   ],
   mistral: [
     { name: 'Ministral, Small', tier: 1, pattern: /ministral|small/i },

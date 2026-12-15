@@ -728,8 +728,10 @@ describe('options.js', () => {
 
       mockElements.select_aiProvider.value = 'gemini';
       mockElements.input_geminiModel.options = [
-        { value: 'gemini-2.5-flash' },
-        { value: 'gemini-2.5-pro' },
+        // stored, but no longer offered: not listed in the box
+        { value: 'gemini-1.0-pro', dataset: { unlisted: 'true' } },
+        { value: 'gemini-2.5-flash', dataset: {} },
+        { value: 'gemini-2.5-pro', dataset: {} },
       ];
       await handler(mockElements.select_aiProvider, 'change')();
       expect(renderHintsBox).toHaveBeenLastCalledWith(

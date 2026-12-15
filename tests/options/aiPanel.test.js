@@ -133,6 +133,10 @@ describe('aiPanel', () => {
 
     setModelOptions(field, [{ id: 'gpt-6-luna', label: 'gpt-6-luna' }]);
     expect(labels()).toEqual(['gpt-5-mini (aiModelNotListed)', 'gpt-6-luna']);
+    expect([...field.options].map((o) => o.dataset.unlisted)).toEqual([
+      'true',
+      undefined,
+    ]);
     expect(field.value).toBe('gpt-5-mini');
 
     setModelOptions(field, [{ id: 'gpt-5-mini', label: 'gpt-5-mini' }]);

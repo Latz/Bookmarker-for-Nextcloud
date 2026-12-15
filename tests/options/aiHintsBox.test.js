@@ -52,6 +52,12 @@ describe('aiHintsBox', () => {
       { name: 'Haiku', tier: '1', label: 'aiTier1', models: undefined },
       { name: 'Sonnet', tier: '2', label: 'aiTier2', models: undefined },
       { name: 'Opus', tier: '0', label: 'aiTier0', models: undefined },
+      {
+        name: 'Fable, Mythos',
+        tier: '0',
+        label: 'aiTier0',
+        models: undefined,
+      },
     ]);
   });
 

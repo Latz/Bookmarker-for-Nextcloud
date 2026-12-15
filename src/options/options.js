@@ -340,7 +340,10 @@ function setupAiOptions(selected = 'off') {
   const refreshHints = () => {
     const id = document.getElementById('select_aiProvider').value;
     const field = document.getElementById(`input_${id}Model`);
-    const offered = Array.from(field?.options ?? [], (option) => option.value);
+    // not the stored model the provider no longer lists (see setModelOptions)
+    const offered = Array.from(field?.options ?? [])
+      .filter((option) => !option.dataset.unlisted)
+      .map((option) => option.value);
     renderHintsBox(hints, id, offered);
   };
   const select = document.getElementById('select_aiProvider');
