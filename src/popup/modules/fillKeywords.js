@@ -1,8 +1,9 @@
 // @ts-check
 import { cacheGet } from '../../lib/cache.js';
+import { load_data } from '../../lib/storage.js';
 import '@yaireo/tagify/dist/tagify.css';
 
-/** @type {Promise<[any, any]>|null} */
+/** @type {Promise<[any, any, any]>|null} */
 let preloaded = null;
 
 // The Tagify instance of the keywords field, and whether the user has worked
@@ -36,8 +37,8 @@ export function preloadKeywordAssets() {
  * Loads Tagify (dynamic import, so it is a separate chunk that is only fetched
  * when the keywords field is shown) and the cached keyword suggestions in
  * parallel.
- * @returns {Promise<[any, any]>} The Tagify module and the cached keyword list
- *   ([] if the cache read failed).
+ * @returns {Promise<[any, any, any]>} The Tagify module, the cached keyword
+ *   list ([] if the cache read failed) and the tag -> last-used-time map.
  */
 function loadKeywordAssets() {
   return Promise.all([
@@ -46,6 +47,7 @@ function loadKeywordAssets() {
       console.error('Error getting cached keywords:', error);
       return [];
     }),
+    load_data('misc', 'tagLastUsed').catch(() => ({})),
   ]);
 }
 
@@ -96,7 +98,7 @@ export default async function fillKeywords(keywords) {
   // (reset to null) so a later call loads fresh data.
   const assets = preloaded ?? loadKeywordAssets();
   preloaded = null;
-  const [{ default: Tagify }, cachedTags] = await assets;
+  const [{ default: Tagify }, cachedTags, lastUsed] = await assets;
 
   // Tagify draws its own bordered box; drop the daisyUI input classes so the
   // two do not stack visually.
@@ -108,6 +110,11 @@ export default async function fillKeywords(keywords) {
   if (!Array.isArray(tags)) {
     tags = [];
   }
+
+  // Most recently used tags first; the rest keeps its order (sort is stable).
+  const usedAt = (/** @type {string} */ tag) =>
+    lastUsed?.[String(tag).toLowerCase()] ?? 0;
+  tags = [...tags].sort((a, b) => usedAt(b) - usedAt(a));
 
   const tagify = new Tagify(tagsInput, {
     whitelist: tags, // autocomplete suggestions

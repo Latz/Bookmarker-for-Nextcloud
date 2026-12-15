@@ -10,6 +10,10 @@ vi.mock('../../src/lib/cache.js', () => ({
   cacheGet: vi.fn(),
 }));
 
+vi.mock('../../src/lib/storage.js', () => ({
+  load_data: vi.fn(),
+}));
+
 // Mock Tagify with factory that stores mocks in global storage
 // Note: vi.mock() is hoisted, so we can't use local variables
 vi.mock('@yaireo/tagify', () => {
@@ -60,6 +64,7 @@ import fillKeywords, {
   replaceKeywords,
 } from '../../src/popup/modules/fillKeywords.js';
 import { cacheGet } from '../../src/lib/cache.js';
+import { load_data } from '../../src/lib/storage.js';
 
 describe('fillKeywords', () => {
   let mockTagsInput;
@@ -68,6 +73,7 @@ describe('fillKeywords', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    load_data.mockResolvedValue(undefined);
 
     // Get the mock constructor from global storage
     mockTagifyConstructor = globalThis.__mockTagifyConstructor;
@@ -114,6 +120,25 @@ describe('fillKeywords', () => {
         'input-sm',
         'input',
       );
+    });
+  });
+
+  describe('suggestion order', () => {
+    it('puts recently used tags first and keeps the rest in order', async () => {
+      globalThis.document = {
+        getElementById: vi.fn().mockReturnValue(mockTagsInput),
+      };
+      cacheGet.mockResolvedValue(['a', 'B', 'c', 'd']);
+      load_data.mockResolvedValue({ c: 10, b: 20 });
+
+      await fillKeywords([]);
+
+      expect(mockTagifyConstructor.mock.calls[0][1].whitelist).toEqual([
+        'B',
+        'c',
+        'a',
+        'd',
+      ]);
     });
   });
 
@@ -400,7 +425,7 @@ describe('fillKeywords', () => {
 
       await fillKeywords(['keyword1']);
 
-      expect(mockTagifyConstructor.mock.calls[0][1].whitelist).toBe(cachedTags);
+      expect(mockTagifyConstructor.mock.calls[0][1].whitelist).toEqual(cachedTags);
     });
 
     it('should configure backspace behavior', async () => {

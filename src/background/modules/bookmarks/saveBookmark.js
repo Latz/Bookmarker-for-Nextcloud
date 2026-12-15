@@ -1,6 +1,6 @@
 // @ts-check
 import apiCall from '../../../lib/apiCall.js';
-import { store_data } from '../../../lib/storage.js';
+import { load_data, store_data } from '../../../lib/storage.js';
 import {
   cacheGet,
   cacheTempAdd,
@@ -96,6 +96,12 @@ async function updateKeywordCache(data) {
     .getAll('tags[]')
     .filter((tag) => tag.length > 0);
   if (keywords.length === 0) return;
+
+  // Remember when each tag was last used: the popup suggests recent ones first.
+  const lastUsed = (await load_data('misc', 'tagLastUsed')) ?? {};
+  const now = Date.now();
+  for (const tag of keywords) lastUsed[tag.toLowerCase()] = now;
+  await store_data('misc', { tagLastUsed: lastUsed });
 
   // Compare case-insensitively so "JavaScript" is not added next to "javascript".
   const cachedTags = new Set(

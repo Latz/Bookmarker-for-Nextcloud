@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 vi.mock('../../src/lib/apiCall.js', () => ({ default: vi.fn() }));
-vi.mock('../../src/lib/storage.js', () => ({ store_data: vi.fn() }));
+vi.mock('../../src/lib/storage.js', () => ({ store_data: vi.fn(), load_data: vi.fn() }));
 vi.mock('../../src/lib/cache.js', () => ({
   cacheGet: vi.fn(),
   cacheTempAdd: vi.fn(),
@@ -15,7 +15,7 @@ vi.mock('../../src/background/modules/browser/notification.js', () => ({
 }));
 
 import apiCall from '../../src/lib/apiCall.js';
-import { store_data } from '../../src/lib/storage.js';
+import { load_data, store_data } from '../../src/lib/storage.js';
 import {
   cacheGet,
   cacheTempAdd,
@@ -34,6 +34,7 @@ describe('saveBookmark', () => {
     globalThis.chrome = { action: { setBadgeText: vi.fn() } };
     apiCall.mockResolvedValue({ status: 'success' });
     store_data.mockResolvedValue(undefined);
+    load_data.mockResolvedValue(undefined);
     cacheGet.mockResolvedValue([]);
   });
 
@@ -109,6 +110,22 @@ describe('saveBookmark', () => {
       await flush();
 
       expect(cacheTempAdd).toHaveBeenCalledWith('keywords', ['Rockets']);
+    });
+
+    it('records the last-used time of every saved tag, cached or not', async () => {
+      vi.spyOn(Date, 'now').mockReturnValue(1000);
+      load_data.mockResolvedValue({ old: 5 });
+      cacheGet.mockResolvedValue(['NASA']);
+      const data = new URLSearchParams();
+      data.append('tags[]', 'NASA');
+      data.append('tags[]', 'Rockets');
+
+      await saveBookmark(data, [], 0);
+      await flush();
+
+      expect(store_data).toHaveBeenCalledWith('misc', {
+        tagLastUsed: { old: 5, nasa: 1000, rockets: 1000 },
+      });
     });
 
     it('does nothing when no tags were saved', async () => {
