@@ -124,6 +124,21 @@ describe('aiPanel', () => {
     expect(field.options).toHaveLength(1);
   });
 
+  it('marks the current model once a loaded list does not contain it', () => {
+    const field = document.getElementById('input_openaiModel');
+    const labels = () => [...field.options].map((o) => o.textContent);
+
+    setModelOptions(field, [], 'gpt-5-mini'); // list not loaded yet
+    expect(labels()).toEqual(['gpt-5-mini']);
+
+    setModelOptions(field, [{ id: 'gpt-6-luna', label: 'gpt-6-luna' }]);
+    expect(labels()).toEqual(['gpt-5-mini (aiModelNotListed)', 'gpt-6-luna']);
+    expect(field.value).toBe('gpt-5-mini');
+
+    setModelOptions(field, [{ id: 'gpt-5-mini', label: 'gpt-5-mini' }]);
+    expect(labels()).toEqual(['gpt-5-mini']);
+  });
+
   describe('colours for the cheap models', () => {
     const ids = (...list) => list.map((id) => ({ id, label: id }));
     const tierOf = (field, id) =>

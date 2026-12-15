@@ -126,7 +126,13 @@ export function setModelOptions(field, models, current = field.value) {
     current &&
     !entries.some((model) => model.id === current)
   ) {
-    entries.unshift({ id: current, label: current });
+    // Missing from a loaded list: probably retired, so say so. Not "gone":
+    // providers do not list every alias they accept.
+    const label =
+      models.length > 0
+        ? `${current} (${chrome.i18n.getMessage('aiModelNotListed')})`
+        : current;
+    entries.unshift({ id: current, label });
   }
   // field ids are input_<provider>Model; the cheap models of a dropdown are
   // coloured (data-tier: 1 green, 2 yellow; see aiTiers.js)

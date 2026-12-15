@@ -75,6 +75,7 @@
   "aiKeyOptional": { "message": "optional" },
   "aiOllamaHint": { "message": "Ollama muss diese Erweiterung zulassen: OLLAMA_ORIGINS=chrome-extension://* setzen und Ollama neu starten." },
   "aiModelsFailed": { "message": "Die Modellliste konnte nicht geladen werden" },
+  "aiModelNotListed": { "message": "nicht mehr beim Anbieter gelistet" },
   "development": { "message": "Entwicklung" },
   "displayFolders": {
     "message": "Ordner anzeigen"
