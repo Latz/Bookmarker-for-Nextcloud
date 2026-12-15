@@ -313,6 +313,13 @@ describe('storage.js', () => {
   });
 
   describe('migration from the old IndexedDB', () => {
+    it('does not read the whole area once the migration is done', async () => {
+      await area().set({ 'storage.migrated': true, 'options.a': 1 });
+
+      expect(await load_data('options', 'a')).toBe(1);
+      expect(area().get).not.toHaveBeenCalledWith(null);
+    });
+
     it('moves credentials and options over and deletes the old database', async () => {
       await seedLegacyDb([
         ['credentials', 'server', 'https://cloud.example'],

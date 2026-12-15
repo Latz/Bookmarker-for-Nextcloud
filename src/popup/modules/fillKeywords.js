@@ -112,8 +112,10 @@ export default async function fillKeywords(keywords) {
   }
 
   // Most recently used tags first; the rest keeps its order (sort is stable).
+  // A Map, so a tag named "constructor" does not hit Object.prototype.
+  const times = new Map(Object.entries(lastUsed ?? {}));
   const usedAt = (/** @type {string} */ tag) =>
-    lastUsed?.[String(tag).toLowerCase()] ?? 0;
+    times.get(String(tag).toLowerCase()) ?? 0;
   tags = [...tags].sort((a, b) => usedAt(b) - usedAt(a));
 
   const tagify = new Tagify(tagsInput, {

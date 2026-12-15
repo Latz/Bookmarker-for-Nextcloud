@@ -141,15 +141,29 @@ describe('extractPageData', () => {
     expect(result.githubTopics).toEqual(['rust', 'wasm']);
   });
 
-  it('extracts Next.js __NEXT_DATA__', () => {
+  it('reduces Next.js __NEXT_DATA__ to the post tags', () => {
     document.body.innerHTML = `
-      <div id="__NEXT_DATA__">{"props":{"pageProps":{"data":"test"}}}</div>
+      <div id="__NEXT_DATA__">{"props":{"pageProps":{"data":"test","post":{"tags":"a,b","body":"x"}}}}</div>
     `;
 
     const result = extractPageData(3);
 
-    expect(result.nextData).toBe('{"props":{"pageProps":{"data":"test"}}}');
+    expect(result.nextData).toBe(
+      '{"props":{"pageProps":{"post":{"tags":"a,b"}}}}',
+    );
   });
+
+  it.each(['{{{', 'null', '{"props":{"pageProps":{"data":"test"}}}'])(
+    'returns an empty nextData for a blob without post tags: %s',
+    (blob) => {
+      document.body.innerHTML = `<div id="__NEXT_DATA__">${blob}</div>`;
+
+      const result = extractPageData(3);
+
+      expect(result.error).toBeUndefined();
+      expect(result.nextData).toBe('');
+    },
+  );
 
   it('returns an empty string for nextData when __NEXT_DATA__ is absent', () => {
     const result = extractPageData(3);

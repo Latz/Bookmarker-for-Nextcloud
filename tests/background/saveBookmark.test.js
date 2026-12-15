@@ -128,6 +128,33 @@ describe('saveBookmark', () => {
       });
     });
 
+    it('keeps the times of both saves when two overlap', async () => {
+      let stored = {};
+      load_data.mockImplementation(async () => structuredClone(stored));
+      store_data.mockImplementation(async (store, values) => {
+        if (store === 'misc') stored = values.tagLastUsed;
+      });
+
+      await Promise.all([
+        saveBookmark(new URLSearchParams({ 'tags[]': 'one' }), [], 0),
+        saveBookmark(new URLSearchParams({ 'tags[]': 'two' }), [], 0),
+      ]);
+      await flush();
+
+      expect(Object.keys(stored).sort()).toEqual(['one', 'two']);
+    });
+
+    it('still caches new tags when storing the times fails', async () => {
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      load_data.mockRejectedValue(new Error('storage down'));
+
+      await saveBookmark(new URLSearchParams({ 'tags[]': 'new' }), [], 0);
+      await flush();
+
+      expect(cacheTempAdd).toHaveBeenCalledWith('keywords', ['new']);
+      spy.mockRestore();
+    });
+
     it('does nothing when no tags were saved', async () => {
       const data = new URLSearchParams();
       data.append('tags[]', '');

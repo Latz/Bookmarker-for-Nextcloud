@@ -83,6 +83,21 @@ function invalidateBookmarkChecks(data) {
   }
 }
 
+// Tail of the queue of pending rememberTagUse calls.
+let tagTimesQueue = Promise.resolve();
+
+/**
+ * Stores when the tags were last used: the popup suggests recent ones first.
+ * @param {Array<string>} tags
+ * @returns {Promise<void>}
+ */
+async function rememberTagUse(tags) {
+  const lastUsed = (await load_data('misc', 'tagLastUsed')) ?? {};
+  const now = Date.now();
+  for (const tag of tags) lastUsed[tag.toLowerCase()] = now;
+  await store_data('misc', { tagLastUsed: lastUsed });
+}
+
 /**
  * Adds any newly-used tags from a save to the keyword-suggestion cache.
  * Runs in the service worker (not the popup) so it isn't cut off by
@@ -97,11 +112,14 @@ async function updateKeywordCache(data) {
     .filter((tag) => tag.length > 0);
   if (keywords.length === 0) return;
 
-  // Remember when each tag was last used: the popup suggests recent ones first.
-  const lastUsed = (await load_data('misc', 'tagLastUsed')) ?? {};
-  const now = Date.now();
-  for (const tag of keywords) lastUsed[tag.toLowerCase()] = now;
-  await store_data('misc', { tagLastUsed: lastUsed });
+  // Queued: two overlapping saves would both read the same map and the later
+  // write would drop the earlier one's times. A failure only costs the order.
+  tagTimesQueue = tagTimesQueue
+    .then(() => rememberTagUse(keywords))
+    .catch((error) => {
+      console.error('Error storing tag usage times:', error);
+    });
+  await tagTimesQueue;
 
   // Compare case-insensitively so "JavaScript" is not added next to "javascript".
   const cachedTags = new Set(

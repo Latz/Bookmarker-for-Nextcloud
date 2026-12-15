@@ -113,8 +113,18 @@ export function extractPageData(headingLevel) {
       ),
     ];
 
-    const nextData =
-      document.getElementById('__NEXT_DATA__')?.textContent || '';
+    // Only the post tags are used (extractNextDataKeywords); the whole blob can
+    // be megabytes, so it is reduced to them before crossing to the worker.
+    let nextData = '';
+    try {
+      const blob = document.getElementById('__NEXT_DATA__')?.textContent;
+      const tags = blob && JSON.parse(blob)?.props?.pageProps?.post?.tags;
+      if (tags) {
+        nextData = JSON.stringify({ props: { pageProps: { post: { tags } } } });
+      }
+    } catch {
+      // malformed JSON: no tags
+    }
 
     // Only walk up to headingLevel (input_headings_slider, default 3) rather
     // than always all six -- the offscreen extractor used to grab h1-h6

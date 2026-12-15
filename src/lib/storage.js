@@ -81,8 +81,10 @@ async function getArea() {
  */
 async function migrateFromIndexedDB() {
   const area = chrome.storage.local;
+  // Only this key: every context passes here, and reading the whole area also
+  // loads the AI cache and the tag usage times.
+  if ((await area.get(MIGRATED_KEY))[MIGRATED_KEY]) return;
   const existing = await area.get(null);
-  if (existing[MIGRATED_KEY]) return;
 
   try {
     const db = await openDB(legacyDatabase, legacyDbVersion, {

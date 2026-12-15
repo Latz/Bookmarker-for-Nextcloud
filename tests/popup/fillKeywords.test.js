@@ -142,6 +142,22 @@ describe('fillKeywords', () => {
     });
   });
 
+  it('sorts a tag named like an Object.prototype member as unused', async () => {
+    globalThis.document = {
+      getElementById: vi.fn().mockReturnValue(mockTagsInput),
+    };
+    cacheGet.mockResolvedValue(['a', 'constructor', 'b']);
+    load_data.mockResolvedValue({ b: 10 });
+
+    await fillKeywords([]);
+
+    expect(mockTagifyConstructor.mock.calls[0][1].whitelist).toEqual([
+      'b',
+      'a',
+      'constructor',
+    ]);
+  });
+
   describe('Tagify initialization', () => {
     it('should initialize Tagify with correct configuration', async () => {
       globalThis.document = {
