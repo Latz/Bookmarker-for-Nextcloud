@@ -58,8 +58,8 @@ describe('aiHintsBox', () => {
   it('translates the name of a family that has no proper name', () => {
     renderHintsBox(container, 'openai');
     expect(families().map((f) => f.name)).toEqual([
-      'nano',
-      'mini',
+      'Luna, nano',
+      'Terra, mini',
       'aiFamilyFull',
     ]);
   });
@@ -74,8 +74,8 @@ describe('aiHintsBox', () => {
     ]);
 
     expect(families().map((f) => [f.name, f.models])).toEqual([
-      ['nano', 'gpt-5-nano, gpt-4.1-nano'],
-      ['mini', 'gpt-5-mini'],
+      ['Luna, nano', 'gpt-5-nano, gpt-4.1-nano'],
+      ['Terra, mini', 'gpt-5-mini'],
       ['aiFamilyFull', 'gpt-5, o3'],
     ]);
   });

@@ -65,7 +65,7 @@
   "aiHintsLegend": { "message": "In the model dropdowns the cheapest models are green and the next cheapest yellow." },
   "aiHintsNote": {"message": "As of $date$, from the providers' price pages. Prices change: the provider's own page is what counts.", "placeholders": {"date": {"content": "$1"}}},
   "aiHint_claude": {"message": "The Haiku models are the cheapest. Sonnet costs about twice as much, Opus about four times."},
-  "aiHint_openai": {"message": "The nano models are the cheapest, then the mini models. The full-size models cost several times more."},
+  "aiHint_openai": {"message": "The Luna and nano models are the cheapest, then Terra and mini. The other models cost several times more."},
   "aiHint_gemini": {"message": "The Flash-Lite models are the cheapest, then Flash. Pro costs the most."},
   "aiHint_mistral": {"message": "The Ministral and Small models are the cheapest. Large costs a few times more, Medium the most."},
   "aiHint_groq": {"message": "The open gpt-oss models are the cheapest, the smaller one first. The Llama models have no public price (Contact Sales)."},

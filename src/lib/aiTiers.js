@@ -25,8 +25,8 @@ export const FAMILIES = {
     { name: 'Opus', tier: 0, pattern: /opus/i },
   ],
   openai: [
-    { name: 'nano', tier: 1, pattern: /nano/i },
-    { name: 'mini', tier: 2, pattern: /mini/i },
+    { name: 'Luna, nano', tier: 1, pattern: /luna|nano/i },
+    { name: 'Terra, mini', tier: 2, pattern: /terra|mini/i },
     { nameKey: 'aiFamilyFull', tier: 0, pattern: null },
   ],
   gemini: [

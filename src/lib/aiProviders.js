@@ -22,7 +22,7 @@ export const AI_PROVIDERS = [
     label: 'Claude',
     protocol: 'anthropic',
     baseUrl: 'https://api.anthropic.com',
-    defaultModel: 'claude-haiku-4-5-20251001',
+    defaultModel: 'claude-haiku-5-5',
     needsKey: true,
   },
   {
@@ -30,7 +30,7 @@ export const AI_PROVIDERS = [
     label: 'OpenAI',
     protocol: 'openai',
     baseUrl: 'https://api.openai.com/v1',
-    defaultModel: 'gpt-5-mini',
+    defaultModel: 'gpt-6-luna',
     needsKey: true,
     filterChatModels: true,
   },
@@ -63,7 +63,7 @@ export const AI_PROVIDERS = [
     label: 'OpenRouter',
     protocol: 'openai',
     baseUrl: 'https://openrouter.ai/api/v1',
-    defaultModel: 'openai/gpt-5-mini',
+    defaultModel: 'openai/gpt-6-luna',
     needsKey: true,
   },
   {

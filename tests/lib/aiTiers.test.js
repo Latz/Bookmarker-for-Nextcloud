@@ -14,6 +14,10 @@ describe('modelTier', () => {
     ['claude', 'claude-3-5-haiku-20241022', 1],
     ['claude', 'claude-sonnet-5-5', 2],
     ['claude', 'claude-opus-5-5', 0],
+    ['openai', 'gpt-6-luna', 1],
+    ['openai', 'gpt-6.1-terra', 2],
+    ['openai', 'gpt-6.2-sol', 0],
+    ['openai', 'gpt-6.3-astra', 0],
     ['openai', 'gpt-5-nano', 1],
     ['openai', 'gpt-4.1-nano', 1],
     ['openai', 'gpt-5-mini', 2],
@@ -76,7 +80,7 @@ describe('families', () => {
   });
 
   it('familyOf gives the first family that matches, or null', () => {
-    expect(familyOf('openai', 'gpt-5-mini').name).toBe('mini');
+    expect(familyOf('openai', 'gpt-5-mini').name).toBe('Terra, mini');
     expect(familyOf('openai', 'o3').nameKey).toBe('aiFamilyFull'); // the rest
     expect(familyOf('claude', 'something-new')).toBeNull();
     expect(familyOf('ollama', 'llama3')).toBeNull();
