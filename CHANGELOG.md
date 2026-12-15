@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Tag suggestions in the popup list recently used tags first. Usage times are recorded from this version on, so the order builds up as bookmarks are saved.
+- AI tab: a stored model that is missing from the provider's model list is marked "no longer listed by the provider".
+
+### Changed
+
+- New default AI models, replacing retired or outdated ones: Claude `claude-haiku-5-5`, OpenAI `gpt-6-luna`, OpenRouter `openai/gpt-6-luna`, Gemini `gemini-3.5-flash-lite`, Groq `openai/gpt-oss-20b`. A model that is already stored is kept: if AI suggestions stopped working, choose a new model in the AI tab.
+- AI tab: the info box and the colours of the cheap models are up to date with the providers' prices of December 2026 (new: OpenAI Luna/Terra, Claude Fable/Mythos, Gemini 4).
+- The popup fills in faster on Next.js pages with a lot of embedded data: only the tags are passed on, not the whole data block.
+- Opening the popup no longer reads the whole extension storage first.
+- Updated dependencies.
+
+### Fixed
+
+- The title similarity check no longer rates titles with the same characters in a different order as identical.
+
 ## [0.33.0] — 2026-11-08
 
 ### Added
